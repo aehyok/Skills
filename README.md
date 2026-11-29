@@ -6,6 +6,7 @@
 | --- | --- |
 | [wechat-video-downloader](./wechat-video-downloader) | 下载微信公众号文章里内嵌的视频 |
 | [wechat-channels](./wechat-channels) | 微信视频号数据查询与视频下载解密 |
+| [ai-drama-storyboard](./ai-drama-storyboard) | 讲一个故事，按节拍推荐分镜，挑选后输出 AI 漫剧分镜提示词 |
 
 ## wechat-video-downloader
 
@@ -60,6 +61,24 @@ python3 -I $S download <run.json> --out downloads --title 关键词 # 按标题
 
 > 视频链接与 `decode_key` 必须来自同一次响应且会过期，下载需紧跟查询之后。
 
+## ai-drama-storyboard
+
+讲一个故事，自动拆成节拍，每一拍从内置的 90 条导演级分镜里推荐 2～3 个候选镜头，你挑完后输出可以直接交给图像或视频模型的分镜提示词。
+
+**功能**
+
+- 先建角色卡和场景卡，保证每个镜头里人物、场景前后一致
+- 按叙事功能拆节拍：空间建立、人物出场、情绪特写、对话博弈、悬疑揭示、动作对抗、关系表达、场面调度
+- 每拍给 A/B/C 候选，附一句理由和 ⭐ 推荐；换场景的地方额外推荐转场镜头
+- 用「1A 2C 3B」一次选完，没选的拍默认用推荐
+- 输出视频提示词和首帧图提示词，保留原分镜的景别、运镜和约束，只替换角色与场景
+
+**用法**
+
+把故事直接讲给 Agent，例如：「帮我把这个故事做成漫剧分镜：……」。分镜库见 [`references/shot-library.md`](./ai-drama-storyboard/references/shot-library.md)。
+
 ## 版权说明
 
 下载的视频仅供个人学习、分析参考，未经授权请勿二次发布或搬运。
+
+`ai-drama-storyboard/references/shot-library.md` 中的分镜内容整理自公众号「苏然的AI笔记」，版权归原作者所有，不在本仓库 MIT 许可范围内。
